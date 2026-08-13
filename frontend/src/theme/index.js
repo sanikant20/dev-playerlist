@@ -26,6 +26,11 @@ export const spin = keyframes`
   to { transform: rotate(360deg); }
 `;
 
+export const audioPulse = keyframes`
+  0%, 100% { transform: scale(0.9); opacity: 0.5; }
+  50% { transform: scale(1.25); opacity: 1; }
+`;
+
 export const theme = createTheme({ palette, components });
 
 export { GlassBox, glassSx, glassHoverSx, glassPanelSx } from './glass';

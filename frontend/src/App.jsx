@@ -3,7 +3,7 @@ import { Box, Button, CircularProgress, CssBaseline, Stack, ThemeProvider, Typog
 import RefreshIcon from '@mui/icons-material/Refresh';
 import toast from 'react-hot-toast';
 import theme from './theme';
-import JourneyBackground from './components/JourneyBackground';
+import DynamicBackground from './components/DynamicBackground';
 import StatusBar from './components/StatusBar';
 import ControlsToolbar from './components/ControlsToolbar';
 import PlayerBar from './components/PlayerBar';
@@ -46,7 +46,11 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Box sx={{ position: 'relative', height: '100vh', overflow: 'hidden', bgcolor: '#05060f', userSelect: 'none' }}>
-        <JourneyBackground rainActive={ambient.current === 'rain'} isPlaying={player.isPlaying} />
+        <DynamicBackground
+          isPlaying={player.isPlaying}
+          weatherMode={ambient.current === 'rain' ? 'rain' : 'night'}
+          trackKey={player.currentTrack?.id}
+        />
         <StatusBar stats={statsQuery.data} now={now} />
         <ControlsToolbar
           ambient={ambient}

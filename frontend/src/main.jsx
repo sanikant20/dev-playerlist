@@ -15,7 +15,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <QueryClientProvider client={queryClient}>
       <App />
       <Toaster
-        position="bottom-center"
+        position="top-right"
         toastOptions={{
           style: {
             background: '#12121f',

@@ -11,7 +11,7 @@ import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import GraphicEqIcon from '@mui/icons-material/GraphicEq';
 import { formatCompactCount, formatTime } from '../utils/format';
 import { MODE_LABELS } from '../audio/ambientEngine';
-import { GlassBox, musicBarVisualizer, spin } from '../theme';
+import { audioPulse, GlassBox, musicBarVisualizer, spin } from '../theme';
 
 const VISUALIZER_BARS = [
   { duration: 0.7, delay: 0 },
@@ -53,14 +53,27 @@ export default function PlayerBar({ player, ambient }) {
         }}
       >
         <Stack direction="row" spacing={1.5} alignItems="center" minWidth={0}>
+          <Box sx={{ position: 'relative', width: 56, height: 56, flexShrink: 0 }}>
+            {isPlaying && (
+              <Box
+                sx={{
+                  position: 'absolute',
+                  inset: -12,
+                  borderRadius: '50%',
+                  background: 'radial-gradient(circle, rgba(155,107,255,0.55), transparent 70%)',
+                  animation: `${audioPulse} 2.2s ease-in-out infinite`,
+                  pointerEvents: 'none',
+                }}
+              />
+            )}
           <GlassBox
             sx={{
               position: 'relative',
+              zIndex: 1,
               width: 56,
               height: 56,
               borderRadius: '50%',
               overflow: 'hidden',
-              flexShrink: 0,
               border: '1px solid rgba(255,255,255,0.18)',
               boxShadow: isPlaying
                 ? '0 0 18px rgba(155,107,255,0.65), 0 0 44px rgba(155,107,255,0.25)'
@@ -133,6 +146,7 @@ export default function PlayerBar({ player, ambient }) {
               </Box>
             )}
           </GlassBox>
+          </Box>
           <Box minWidth={0}>
             <Typography variant="body2" noWrap sx={{ fontWeight: 700, color: 'rgba(255,255,255,0.95)' }}>
               {currentTrack.title}
