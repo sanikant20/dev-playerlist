@@ -1,0 +1,20 @@
+[
+  {
+    "id": "local-midnight-bus",
+    "title": "Midnight Bus",
+    "artist": "Offline Demo",
+    "url": "/audio/midnight-bus.wav",
+    "duration": 16,
+    "source": "local",
+    "description": "Bundled offline track. Add your own MP3/WAV files in the Offline tab."
+  },
+  {
+    "id": "local-rainy-window",
+    "title": "Rainy Window",
+    "artist": "Offline Demo",
+    "url": "/audio/rainy-window.wav",
+    "duration": 16,
+    "source": "local",
+    "description": "Bundled offline track. Add your own MP3/WAV files in the Offline tab."
+  }
+]

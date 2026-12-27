@@ -1,7 +1,7 @@
 {
-  "name": "nepali-dev-playlist-backend",
+  "name": "safarfm-backend",
   "version": "1.0.0",
-  "description": "REST API for the Nepali Dev Playlist ambient music player",
+  "description": "REST API for SafarFM — Hindi, Nepali & Bhojpuri audio player",
   "type": "module",
   "main": "src/server.js",
   "scripts": {

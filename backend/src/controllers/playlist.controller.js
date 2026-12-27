@@ -1,4 +1,4 @@
-import { fetchPlaylistFromYouTube, fetchPlaylistsFromYouTube } from '../services/youtube.service.js';
+import { fetchPlaylistFromYouTube, fetchPlaylistsFromYouTube, fetchVideosByIds } from '../services/youtube.service.js';
 import demoPlaylist from '../data/demo-playlist.js';
 
 function parsePlaylistIds(value) {
@@ -30,6 +30,16 @@ export async function getPlaylists(req, res, next) {
       return res.json(demoResponse());
     }
 
+    const videoIds = parsePlaylistIds(process.env.YOUTUBE_VIDEO_IDS);
+    if (videoIds.length) {
+      const tracks = await fetchVideosByIds(videoIds);
+      return res.json({
+        source: 'youtube',
+        playlists: [{ id: 'featured', title: 'Featured songs', count: tracks.length, tracks }],
+        totalTracks: tracks.length,
+      });
+    }
+
     const playlistIds = playlistIdsFrom(req);
     if (!playlistIds.length) {
       return res.status(400).json({
@@ -54,6 +64,12 @@ export async function getPlaylist(req, res, next) {
   try {
     if (!process.env.YOUTUBE_API_KEY) {
       return res.json(demoResponse());
+    }
+
+    const videoIds = parsePlaylistIds(process.env.YOUTUBE_VIDEO_IDS);
+    if (videoIds.length) {
+      const tracks = await fetchVideosByIds(videoIds);
+      return res.json({ source: 'youtube', playlistIds: ['featured'], playlists: [{ id: 'featured', title: 'Featured songs', count: tracks.length }], count: tracks.length, tracks });
     }
 
     const playlistIds = playlistIdsFrom(req);

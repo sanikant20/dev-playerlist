@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, keyframes } from '@mui/material';
 import RainOverlay from './RainOverlay';
-import { audioPulse, glowingAccent } from '../theme';
+import { glowingAccent } from '../theme';
 
 const gradientShift = keyframes`
   0% { background-position: 0% 50%; }
@@ -20,63 +20,68 @@ const horizonSlide = keyframes`
 `;
 
 const ambientPulse = keyframes`
-  0%, 100% { transform: translateX(-50%) scale(0.92); opacity: 0.45; }
-  50% { transform: translateX(-50%) scale(1.18); opacity: 0.95; }
+  0%, 100% { transform: translateX(-50%) scale(0.92); opacity: 0.4; }
+  50% { transform: translateX(-50%) scale(1.18); opacity: 0.85; }
 `;
 
 const WEATHER = {
   night: {
-    sky: 'linear-gradient(-45deg, #0a0f2e, #1b1035, #0b2b26, #241136)',
-    ridgeA: 'rgba(38, 30, 84, 0.6)',
-    ridgeB: 'rgba(52, 40, 104, 0.5)',
-    glow: 'rgba(155, 107, 255, 0.22)',
+    sky: 'linear-gradient(-45deg, #070b22, #1a0f34, #092425, #221036)',
+    ridgeA: 'rgba(32, 24, 72, 0.72)',
+    ridgeB: 'rgba(46, 36, 96, 0.58)',
+    glow: 'rgba(155, 107, 255, 0.28)',
+    vignette: 'rgba(4, 5, 14, 0.65)',
   },
   day: {
-    sky: 'linear-gradient(-45deg, #6aa6ff, #bfe0ff, #8fd8d4, #d8c7ff)',
-    ridgeA: 'rgba(70, 120, 190, 0.45)',
-    ridgeB: 'rgba(96, 150, 210, 0.4)',
-    glow: 'rgba(255, 214, 130, 0.18)',
+    sky: 'linear-gradient(-45deg, #274f8e, #3f78a8, #2a6e7c, #4a4585)',
+    ridgeA: 'rgba(26, 48, 86, 0.55)',
+    ridgeB: 'rgba(34, 62, 104, 0.45)',
+    glow: 'rgba(255, 214, 130, 0.24)',
+    vignette: 'rgba(10, 18, 36, 0.45)',
   },
   rain: {
-    sky: 'linear-gradient(-45deg, #232b3d, #3a3f52, #2c3e50, #40465c)',
-    ridgeA: 'rgba(26, 32, 46, 0.65)',
-    ridgeB: 'rgba(34, 42, 60, 0.55)',
-    glow: 'rgba(140, 165, 210, 0.18)',
+    sky: 'linear-gradient(-45deg, #121926, #202736, #182736, #262b3d)',
+    ridgeA: 'rgba(16, 22, 34, 0.75)',
+    ridgeB: 'rgba(24, 30, 44, 0.62)',
+    glow: 'rgba(98, 175, 220, 0.24)',
+    vignette: 'rgba(5, 8, 16, 0.72)',
   },
 };
 
+const CATEGORY_TINTS = {
+  hindi: 'radial-gradient(ellipse at 20% 20%, rgba(255,107,157,0.28), transparent 55%), radial-gradient(ellipse at 80% 35%, rgba(155,107,255,0.28), transparent 55%)',
+  nepali: 'radial-gradient(ellipse at 22% 24%, rgba(77,216,200,0.26), transparent 55%), radial-gradient(ellipse at 80% 32%, rgba(107,155,255,0.26), transparent 55%)',
+  bhojpuri: 'radial-gradient(ellipse at 22% 24%, rgba(255,154,90,0.26), transparent 55%), radial-gradient(ellipse at 80% 30%, rgba(255,107,157,0.24), transparent 55%)',
+  'party-hits': 'radial-gradient(ellipse at 25% 20%, rgba(255,54,153,0.3), transparent 55%), radial-gradient(ellipse at 78% 35%, rgba(155,107,255,0.28), transparent 55%)',
+  'classic-hits': 'radial-gradient(ellipse at 24% 24%, rgba(67,233,123,0.22), transparent 55%), radial-gradient(ellipse at 78% 32%, rgba(56,249,215,0.2), transparent 55%)',
+  'old-hits': 'radial-gradient(ellipse at 24% 24%, rgba(255,179,71,0.26), transparent 55%), radial-gradient(ellipse at 78% 34%, rgba(247,120,56,0.2), transparent 55%)',
+};
+
 const RIDGES = [
-  { bottom: 218, height: 80, speed: 26, size: '320px 100%' },
-  { bottom: 176, height: 64, speed: 38, size: '460px 100%' },
+  { bottom: 168, height: 90, speed: 28, size: '340px 100%' },
+  { bottom: 120, height: 74, speed: 42, size: '480px 100%' },
 ];
 
 const NIGHT_STARS =
-  'radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.5) 50%, transparent 0),' +
-  'radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.4) 50%, transparent 0),' +
-  'radial-gradient(1.5px 1.5px at 45% 60%, rgba(255,255,255,0.35) 50%, transparent 0),' +
-  'radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,0.4) 50%, transparent 0),' +
-  'radial-gradient(1px 1px at 12% 75%, rgba(255,255,255,0.3) 50%, transparent 0)';
+  'radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.55) 50%, transparent 0),' +
+  'radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.45) 50%, transparent 0),' +
+  'radial-gradient(1.5px 1.5px at 45% 60%, rgba(255,255,255,0.4) 50%, transparent 0),' +
+  'radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,0.45) 50%, transparent 0),' +
+  'radial-gradient(1px 1px at 12% 75%, rgba(255,255,255,0.35) 50%, transparent 0)';
 
-/**
- * Deluxe dynamic background.
- *
- * props:
- *  - isPlaying    drives ambient motion speed + particle canvas + glow.
- *  - weatherMode  'day' | 'rain' | 'night' swaps the scenery palette.
- *  - trackKey     when it changes, the scene plays a fast blur/fade transition.
- */
-export default function DynamicBackground({ isPlaying = false, weatherMode = 'night', trackKey }) {
+export default function DynamicBackground({ isPlaying = false, weatherMode = 'night', trackKey, categoryId }) {
   const canvasRef = useRef(null);
   const prevKey = useRef(trackKey);
   const [transitioning, setTransitioning] = useState(false);
 
   const weather = WEATHER[weatherMode] || WEATHER.night;
+  const tintOverlay = categoryId && CATEGORY_TINTS[categoryId] ? CATEGORY_TINTS[categoryId] : null;
 
   useEffect(() => {
     if (prevKey.current === trackKey) return;
     prevKey.current = trackKey;
     setTransitioning(true);
-    const t = setTimeout(() => setTransitioning(false), 500);
+    const t = setTimeout(() => setTransitioning(false), 450);
     return () => clearTimeout(t);
   }, [trackKey]);
 
@@ -93,13 +98,13 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
     resize();
     window.addEventListener('resize', resize);
 
-    const motes = Array.from({ length: 42 }, () => ({
+    const motes = Array.from({ length: 44 }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 0.8 + Math.random() * 2,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: -0.12 - Math.random() * 0.5,
-      a: 0.1 + Math.random() * 0.4,
+      r: 0.8 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -0.14 - Math.random() * 0.45,
+      a: 0.12 + Math.random() * 0.42,
     }));
 
     const draw = () => {
@@ -115,7 +120,7 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
         if (m.x > canvas.width + 5) m.x = -5;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(185, 210, 255, ${m.a})`;
+        ctx.fillStyle = `rgba(200, 218, 255, ${m.a})`;
         ctx.fill();
       }
       raf = requestAnimationFrame(draw);
@@ -129,17 +134,18 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
   }, [isPlaying]);
 
   return (
-    <Box sx={{ position: 'absolute', inset: 0, overflow: 'hidden', bgcolor: '#05060f' }}>
+    <Box sx={{ position: 'absolute', inset: 0, overflow: 'hidden', bgcolor: '#05060f', pointerEvents: 'none', zIndex: 0 }}>
       <Box
         sx={{
           position: 'absolute',
           inset: 0,
           transition: 'filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease',
-          filter: transitioning ? 'blur(14px)' : 'blur(0px)',
-          opacity: transitioning ? 0.3 : 1,
-          transform: transitioning ? 'scale(1.06)' : 'scale(1)',
+          filter: transitioning ? 'blur(12px)' : 'blur(0px)',
+          opacity: transitioning ? 0.5 : 1,
+          transform: transitioning ? 'scale(1.04)' : 'scale(1)',
         }}
       >
+        {/* Base atmospheric weather sky */}
         <Box
           sx={{
             position: 'absolute',
@@ -150,6 +156,19 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
           }}
         />
 
+        {/* Subtle blended category color aura */}
+        {tintOverlay && (
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              background: tintOverlay,
+              transition: 'background 0.8s ease, opacity 0.8s ease',
+              opacity: weatherMode === 'rain' ? 0.55 : 0.9,
+            }}
+          />
+        )}
+
         {weatherMode === 'night' && (
           <Box
             sx={{
@@ -157,7 +176,7 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
               inset: 0,
               backgroundImage: NIGHT_STARS,
               backgroundSize: '300px 300px, 420px 420px, 260px 260px, 380px 380px, 340px 340px',
-              opacity: 0.6,
+              opacity: 0.65,
             }}
           />
         )}
@@ -171,7 +190,7 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
               right: 0,
               bottom: ridge.bottom,
               height: ridge.height,
-              backgroundImage: `radial-gradient(circle at 20% 100%, ${i === 0 ? weather.ridgeA : weather.ridgeB} 0%, transparent 70%)`,
+              backgroundImage: `radial-gradient(circle at 22% 100%, ${i === 0 ? weather.ridgeA : weather.ridgeB} 0%, transparent 72%)`,
               backgroundRepeat: 'repeat-x',
               backgroundSize: ridge.size,
               animation: isPlaying ? `${horizonSlide} ${ridge.speed}s linear infinite` : 'none',
@@ -182,16 +201,16 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
         <Box
           sx={{
             position: 'absolute',
-            left: '12%',
-            right: '12%',
-            bottom: 132,
-            height: 70,
+            left: '14%',
+            right: '14%',
+            bottom: 84,
+            height: 68,
             backgroundImage:
-              'repeating-linear-gradient(to bottom, rgba(255,255,255,0.28) 0 18px, transparent 18px 56px)',
+              'repeating-linear-gradient(to bottom, rgba(255,255,255,0.24) 0 16px, transparent 16px 52px)',
             backgroundSize: '100% 200px',
-            animation: `${roadFlow} ${isPlaying ? 0.9 : 3.5}s linear infinite`,
+            animation: `${roadFlow} ${isPlaying ? 0.9 : 3.8}s linear infinite`,
             filter: 'blur(1.5px)',
-            opacity: 0.5,
+            opacity: 0.42,
             WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
             maskImage: 'linear-gradient(to top, rgba(0,0,0,0.9), transparent)',
           }}
@@ -213,11 +232,10 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
         sx={{
           position: 'absolute',
           inset: 0,
-          background: `radial-gradient(circle at 50% 42%, ${weather.glow}, transparent 62%)`,
-          opacity: 0,
+          background: `radial-gradient(circle at 50% 40%, ${weather.glow}, transparent 60%)`,
+          opacity: isPlaying ? 0.9 : 0.35,
           transition: 'opacity 1.2s ease',
-          animation: isPlaying ? `${glowingAccent} 3.2s ease-in-out infinite` : 'none',
-          pointerEvents: 'none',
+          animation: isPlaying ? `${glowingAccent} 3.6s ease-in-out infinite` : 'none',
         }}
       />
 
@@ -225,25 +243,25 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
         sx={{
           position: 'absolute',
           left: '50%',
-          bottom: 56,
-          width: 240,
-          height: 240,
+          bottom: 42,
+          width: 260,
+          height: 260,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(155,107,255,0.5), transparent 66%)',
+          background: 'radial-gradient(circle, rgba(155,107,255,0.45), transparent 66%)',
           transform: 'translateX(-50%)',
-          animation: isPlaying ? `${ambientPulse} 2.4s ease-in-out infinite` : 'none',
+          animation: isPlaying ? `${ambientPulse} 2.6s ease-in-out infinite` : 'none',
           opacity: isPlaying ? undefined : 0,
-          pointerEvents: 'none',
         }}
       />
 
       <RainOverlay active={weatherMode === 'rain'} />
 
+      {/* Crisp vignette + top/bottom readability scrims */}
       <Box
         sx={{
           position: 'absolute',
           inset: 0,
-          background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.6) 100%)',
+          background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, ${weather.vignette} 100%)`,
         }}
       />
       <Box
@@ -251,7 +269,7 @@ export default function DynamicBackground({ isPlaying = false, weatherMode = 'ni
           position: 'absolute',
           inset: 0,
           background:
-            'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 25%), linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 18%)',
+            'linear-gradient(to top, rgba(5,6,15,0.78) 0%, transparent 28%), linear-gradient(to bottom, rgba(5,6,15,0.58) 0%, transparent 22%)',
         }}
       />
     </Box>

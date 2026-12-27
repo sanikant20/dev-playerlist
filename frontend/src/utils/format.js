@@ -18,8 +18,10 @@ export function formatJourneyTime(journeyStart) {
 }
 
 export function formatCompactCount(count) {
-  if (count == null) return '—';
-  if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1)}M`;
-  if (count >= 1_000) return `${(count / 1_000).toFixed(1)}K`;
-  return String(count);
+  if (count == null || count === '') return '—';
+  const num = Number(count);
+  if (!Number.isFinite(num)) return '—';
+  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
+  if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
+  return String(Math.round(num));
 }

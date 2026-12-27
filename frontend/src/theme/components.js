@@ -141,13 +141,26 @@ export const components = {
     },
   },
 
+  MuiDrawer: {
+    styleOverrides: {
+      paper: {
+        backgroundImage: 'none',
+        backgroundColor: 'rgba(12, 12, 24, 0.94)',
+        backdropFilter: 'blur(28px)',
+        WebkitBackdropFilter: 'blur(28px)',
+        borderLeft: '1px solid rgba(255, 255, 255, 0.12)',
+        boxShadow: '-16px 0 48px rgba(0, 0, 0, 0.55)',
+      },
+    },
+  },
+
   MuiMenu: {
     styleOverrides: {
       paper: {
-        backgroundColor: 'rgba(18, 18, 31, 0.8)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
+        backgroundColor: 'rgba(16, 16, 30, 0.92)',
+        backdropFilter: 'blur(22px)',
+        WebkitBackdropFilter: 'blur(22px)',
+        border: '1px solid rgba(255, 255, 255, 0.14)',
       },
     },
   },

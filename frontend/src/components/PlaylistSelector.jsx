@@ -24,12 +24,16 @@ export default function PlaylistSelector({ playlists, activePlaylistId, onSelect
         startIcon={<PlaylistPlayIcon />}
         onClick={openMenu}
         sx={{
-          color: 'rgba(255,255,255,0.9)',
+          color: 'rgba(255,255,255,0.92)',
           bgcolor: 'rgba(255,255,255,0.06)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.2)',
+          border: '1px solid rgba(255,255,255,0.16)',
+          borderRadius: 999,
+          px: 1.5,
+          height: 32,
           textTransform: 'none',
-          maxWidth: 220,
+          maxWidth: { xs: 148, sm: 210 },
+          flexShrink: 0,
         }}
       >
         <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

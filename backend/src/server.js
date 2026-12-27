@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import playlistRoutes from './routes/playlist.routes.js';
+import searchRoutes from './routes/search.routes.js';
 import statsRoutes from './routes/stats.routes.js';
 
 const app = express();
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api', playlistRoutes);
+app.use('/api', searchRoutes);
 app.use('/api/stats', statsRoutes);
 
 if (existsSync(FRONTEND_DIST)) {
@@ -43,5 +45,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Nepali Dev Playlist API running on http://localhost:${PORT}`);
+  console.log(`SafarFM API running on http://localhost:${PORT}`);
 });

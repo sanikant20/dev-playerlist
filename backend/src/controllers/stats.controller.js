@@ -9,8 +9,8 @@ export function getStats(req, res) {
     listenerCount: randomListeners(),
     sessionStartTime: sessionStart.toISOString(),
     ambientStatus: 'auto',
-    streamName: 'Nepali Dev Playlist — Lofi Stream',
-    curator: 'Nepali Developer',
+    streamName: 'SafarFM — Hindi · Nepali · Bhojpuri',
+    curator: 'SafarFM',
     temperature: 21 + Math.floor(Math.random() * 6),
   });
 }
